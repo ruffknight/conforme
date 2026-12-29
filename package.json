@@ -1,0 +1,41 @@
+{
+  "name": "conforme",
+  "version": "0.1.0",
+  "description": "Checks a website for the things Portuguese law asks websites to show",
+  "type": "module",
+  "bin": {
+    "conforme": "bin/conforme.js"
+  },
+  "exports": "./src/index.js",
+  "files": [
+    "bin",
+    "src",
+    "docs/rules.md",
+    "README.pt.md"
+  ],
+  "engines": {
+    "node": ">=20.17"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "portugal",
+    "compliance",
+    "rgpd",
+    "gdpr",
+    "livro-de-reclamacoes",
+    "cookies",
+    "legal",
+    "website",
+    "cli"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "node-html-parser": "^9.0.25"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ruffknight/conforme.git"
+  }
+}

@@ -1,0 +1,28 @@
+name: Law review reminder
+on:
+  schedule:
+    - cron: "0 9 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Open an issue when the last review is over 120 days old
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          reviewed=$(node -p 'require("./src/checks.js").RULES_REVIEWED')
+          age=$(( ( $(date +%s) - $(date -d "$reviewed" +%s) ) / 86400 ))
+          echo "Reviewed $reviewed, $age days ago"
+          [ "$age" -le 120 ] && exit 0
+          title="Review the laws (last read $reviewed)"
+          [ -n "$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[].number')" ] && exit 0
+          gh issue create --title "$title" --body "Read every source in docs/rules.md again, fix what changed, then update RULES_REVIEWED in src/checks.js. Reports start warning people after 180 days."
